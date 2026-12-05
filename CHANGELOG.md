@@ -6,6 +6,44 @@ pipeline and never touch the APK.
 
 ---
 
+## Content releases
+
+- 2026-12-05 · **audio** `a.study-of-god.theophany` → GitHub Releases + archive.org (6.7 MB) · `a.study-of-god.theophany.m4a`
+- 2026-12-05 · **audio** `a.study-of-god.sovereignty` → GitHub Releases + archive.org (9.3 MB) · `a.study-of-god.sovereignty.m4a`
+- 2026-12-05 · **audio** `a.study-of-god.unconventional-god` → GitHub Releases + archive.org (6.5 MB) · `a.study-of-god.unconventional-god.m4a`
+- 2026-12-05 · **audio** `a.study-of-god.transcendence` → GitHub Releases + archive.org (3.8 MB) · `a.study-of-god.transcendence.m4a`
+
+---
+
+## [1.0.1] — 2026-12-05
+
+### Fixed — Curriculum (8 sub-topics were invisible)
+- **`प्रारम्भिक विधर्म — Early Heresies` / `आधुनिक विधर्म एवं उत्तर —
+  Modern Heresies`** passed their children array into the wrong argument, so
+  the 8 sub-topics (Gnosticism, Arianism, Pelagianism, Sabellianism,
+  Relativism, Universalism, Word of Faith, duplicate Prosperity Gospel) never
+  rendered and garbage English text showed instead. Both now render correctly
+- One-time migration in `load()` repairs already-saved localStorage in place —
+  **no progress wipe**
+- Topic total corrected: 151 → 156 visible leaves (भाग A 44 · B 83 · C 29 —
+  see note below)
+
+### Changed — भाग A "परमेश्वर विषय अध्ययन" list
+- Removed "Knowing about God vs Knowing God"; the three attributes
+  (Transcendence · Unconventional God · Sovereignty) are now top-level items,
+  in the order: Transcendence → Unconventional God → Sovereignty → Theophany →
+  Trinity → Yahweh Jesus → Holy Spirit (total 15, was 16)
+- भाग A subtitle → "Topical · बाइबल के रचयिता परमेश्वर केन्द्रित अध्ययन"
+
+### Changed — Progress storage architecture
+- Curriculum **structure now always comes from the APK**; localStorage only
+  carries progress/activity forward (matched by title-path, then title).
+  Earlier builds trusted the stored structure, so curriculum edits in code
+  never reached phones that already had data. Future curriculum fixes now
+  ship to existing installs without a progress reset
+
+---
+
 ## [1.0.0] — 2026-11-24 (Play-Store-ready)
 
 First complete release build. Signed with release keystore
@@ -20,6 +58,8 @@ First complete release build. Signed with release keystore
 - प्रगति: progress report across the curriculum
 - Settings: Light/Dark · 3-level font size · रीसेट
 - Light theme default, dark toggle
+- **नीति 8:10 verse banner** on the उद्देश्य screen — bold, larger, centered
+  red text below the view-only line (works in light + dark theme)
 
 ### Added — Remote content pipeline (no rebuild ever needed)
 - `manifest.json` auto-fetch from GitHub raw on launch + 🔄 refresh button
@@ -45,6 +85,12 @@ First complete release build. Signed with release keystore
 - One-time note: the WebView storage origin changed (`file://` →
   `https://org.shishyataroadmap.app/`), so progress/edits made before this
   build reset once — content itself is unaffected (fetched from GitHub)
+
+### Fixed — UI (2026-12-04)
+- **A± font-size button had no visible effect:** all UI text uses `rem` units
+  but only `body` font-size was being changed — the root font-size was never
+  set. `applyFont()` now sets it (16/18/20px), so छोटा/मध्यम/बड़ा genuinely
+  scales every screen; verified no overflow at the largest size
 
 ### Fixed — Security audit (2026-11-24, SAST + DAST + Android layer)
 - **HIGH:** added missing `android.permission.INTERNET` — without it the
