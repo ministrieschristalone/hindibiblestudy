@@ -15,6 +15,45 @@ pipeline and never touch the APK.
 
 ---
 
+## [1.0.2] — 2026-12-05
+
+### Added — Offline audio system (download-then-play, no APK size change)
+- **Native downloader** (`AudioStore.java`): topic audio downloads to app
+  storage over HTTPS with host allowlist (GitHub Releases + archive.org,
+  re-validated on every redirect hop), 100 MB cap, free-space checks,
+  temp-file + rename-on-complete — a partial file can never be served
+- **In-app serving** via `shouldInterceptRequest`:
+  `https://org.shishyataroadmap.app/_local/audio/<name>` (canonical-path
+  checked, Range supported) — playback works fully offline once downloaded
+- **Narrow JS bridge** `AudioDL` (`start`/`info`/`remove` only, annotated
+  `@JavascriptInterface`), progress/results pushed back JSON-escaped through
+  `window.__audioEvent`
+- **📥 download UI**: 4th badge on audio rows (📥 → live % → green ✓),
+  matching button in the mini-player; tap again to delete
+- **Dual-host failover end-to-end**: playback and download both try
+  GitHub → archive.org mirror → error+retry; freshness = stored source URL
+  still matches the manifest (`?v=` stamp forces re-download)
+- **Local-first playback**: downloaded+fresh audio plays from disk, with the
+  remote chain kept as fallback (LOCAL → GitHub → archive.org)
+- Mini-player error handling hardened: mirror swap, generation counter kills
+  stale-play failures, fatal state resets ⏸ → ▶
+
+### Added — Content pipeline tooling (local only, never shipped)
+- `upload_audio.py`: ffmpeg → mono 48 kbps m4a → GitHub Releases
+  (`shishyata-audio` repo) + archive.org (item `shishyata-audio`) →
+  manifest `audio`/`audioMirror` fields → auto changelog line → `--push`
+- Curriculum parser reproduces the app's topic keys exactly (173/173
+  verified against runtime keys, incl. `books(OT/NT)` expansion)
+- Python venv at `.venv/` (3.10), gh CLI authenticated, `.env` holds
+  archive.org S3 keys (gitignored — never committed, never in chat)
+- First 4 lectures published to both hosts (see Content releases above)
+
+### Changed
+- `build_apk.ps1` compiles all Java sources (was MainActivity only)
+- `.gitignore` added (keystore, `.env`, venv, audio, build artifacts)
+
+---
+
 ## [1.0.1] — 2026-12-05
 
 ### Fixed — Curriculum (8 sub-topics were invisible)
